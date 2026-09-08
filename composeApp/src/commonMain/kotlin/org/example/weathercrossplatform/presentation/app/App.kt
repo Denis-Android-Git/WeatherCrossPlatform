@@ -24,8 +24,8 @@ import org.example.weathercrossplatform.presentation.navigation.NavHostMainScree
 @Composable
 @Preview
 fun App() {
-    MaterialTheme {
 
+    MaterialTheme {
 
         val factory = rememberPermissionsControllerFactory()
         val controller by rememberUpdatedState(newValue = factory.createPermissionsController())

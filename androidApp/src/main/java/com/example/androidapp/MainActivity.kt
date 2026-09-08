@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.androidapp.inappupdate.InAppUpdateViewModel
 import com.example.androidapp.inappupdate.InAppUpdateScreenState
@@ -36,7 +35,6 @@ class MainActivity : ComponentActivity() {
 
     private val inAppUpdateViewModel by viewModels<InAppUpdateViewModel>()
 
-    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 

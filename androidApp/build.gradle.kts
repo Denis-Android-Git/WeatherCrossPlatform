@@ -72,8 +72,7 @@ dependencies {
     implementation(libs.app.update)
     implementation(libs.app.update.ktx)
 
-    implementation(libs.androidx.material3)
-
+    implementation(libs.material3.expressive)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

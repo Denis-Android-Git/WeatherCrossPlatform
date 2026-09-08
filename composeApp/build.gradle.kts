@@ -79,6 +79,7 @@ kotlin {
             implementation(libs.touchlab.kermit)
             implementation(libs.kotzilla.sdk.compose)
             implementation(libs.material3.expressive)
+
             implementation(libs.datastore)
             implementation(libs.datastore.preferences)
             api(libs.gitlive.firebase.kotlin.crashlytics)

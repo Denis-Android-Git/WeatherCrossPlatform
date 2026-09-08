@@ -1,13 +1,11 @@
 package com.example.androidapp.inappupdate
 
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.example.weathercrossplatform.R
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun InAppUpdateScreenState(
     inAppUpdateViewModel: InAppUpdateViewModel,
