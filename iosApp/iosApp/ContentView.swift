@@ -13,7 +13,9 @@ struct ComposeView: UIViewControllerRepresentable {
 struct ContentView: View {
     var body: some View {
         ComposeView()
-                .ignoresSafeArea(.keyboard) // Compose has own keyboard handler
+            // Edge-to-edge; Compose WindowInsets (safeDrawing) pad content.
+            .ignoresSafeArea(.container, edges: .all)
+            .ignoresSafeArea(.keyboard) // Compose has own keyboard handler
     }
 }
 
