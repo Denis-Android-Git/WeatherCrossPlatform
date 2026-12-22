@@ -42,7 +42,7 @@ import com.kashif_e.backdrop.Backdrop
 import com.kashif_e.backdrop.drawBackdrop
 import com.kashif_e.backdrop.effects.blur
 import com.kashif_e.backdrop.effects.lens
-import com.kashif_e.backdrop.effects.vibrancy
+import org.example.weathercrossplatform.presentation.utils.compatibleVibrancy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -75,7 +75,7 @@ fun LiquidButton(
                 backdrop = backdrop,
                 shape = { RoundedCornerShape(100.dp) },
                 effects = {
-                    vibrancy()
+                    compatibleVibrancy()
                     blur(2f.dp.toPx())
                     lens(12f.dp.toPx(), 24f.dp.toPx())
                 },

@@ -9,7 +9,6 @@ import com.kashif_e.backdrop.backdrops.LayerBackdrop
 import com.kashif_e.backdrop.drawBackdrop
 import com.kashif_e.backdrop.effects.blur
 import com.kashif_e.backdrop.effects.lens
-import com.kashif_e.backdrop.effects.vibrancy
 
 fun Modifier.myLiquidGlass1(
     backdrop: LayerBackdrop
@@ -18,7 +17,7 @@ fun Modifier.myLiquidGlass1(
         backdrop = backdrop,
         shape = { RoundedCornerShape(16.dp) },
         effects = {
-            vibrancy()
+            compatibleVibrancy()
             blur(3.dp.toPx())
             lens(
                 refractionHeight = 24.dp.toPx(),
@@ -35,7 +34,7 @@ fun Modifier.myLiquidGlass2(
         backdrop = backdrop,
         shape = { RoundedCornerShape(16.dp) },
         effects = {
-            vibrancy()
+            compatibleVibrancy()
             lens(
                 16f.dp.toPx(), 32f.dp.toPx(),
             )

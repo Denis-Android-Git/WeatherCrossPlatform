@@ -30,7 +30,7 @@ import com.kashif_e.backdrop.backdrops.rememberLayerBackdrop
 import com.kashif_e.backdrop.drawBackdrop
 import com.kashif_e.backdrop.effects.blur
 import com.kashif_e.backdrop.effects.lens
-import com.kashif_e.backdrop.effects.vibrancy
+import org.example.weathercrossplatform.presentation.utils.compatibleVibrancy
 import org.example.weathercrossplatform.presentation.image_vectors.Cloud
 import org.jetbrains.compose.resources.painterResource
 import weathercrossplatform.composeapp.generated.resources.Res
@@ -73,7 +73,7 @@ fun UiTestsScreen(
                     backdrop = backdrop,
                     shape = { RoundedCornerShape(24.dp) },
                     effects = {
-                        vibrancy()
+                        compatibleVibrancy()
                         blur(10.dp.toPx())
                         lens(
                             refractionHeight = 24.dp.toPx(),
