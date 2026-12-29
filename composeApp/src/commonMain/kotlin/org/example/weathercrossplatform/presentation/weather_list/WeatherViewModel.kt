@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -137,7 +138,7 @@ class WeatherViewModel(
 
     private fun generateRandomPicNumber() {
         viewModelScope.launch {
-            val randomNumber = (0..<_weatherScreenState.value.appPhotoList.size).random()
+            val randomNumber = _weatherScreenState.value.appPhotoList.indices.random()
             _weatherScreenState.update {
                 it.copy(
                     randomPicNumber = randomNumber
@@ -362,11 +363,22 @@ class WeatherViewModel(
             _weatherScreenState.value = _weatherScreenState.value.copy(
                 isLoading = true
             )
-            locationService.getLocation().collectLatest { position ->
-                coordinates.update {
-                    position
+            locationService.getLocation()
+                .catch { cause ->
+                    _weatherScreenState.update {
+                        it.copy(
+                            isLoading = false,
+                            error = org.example.weathercrossplatform.data.utils.UiText.DynamicString(
+                                cause.message ?: "Unable to determine your location"
+                            )
+                        )
+                    }
                 }
-            }
+                .collectLatest { position ->
+                    coordinates.update {
+                        position
+                    }
+                }
         }
     }
 

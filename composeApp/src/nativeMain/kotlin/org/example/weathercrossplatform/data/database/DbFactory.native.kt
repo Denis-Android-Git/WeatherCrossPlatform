@@ -15,11 +15,11 @@ actual class DbFactory {
             directory = NSDocumentDirectory,
             inDomain = NSUserDomainMask,
             appropriateForURL = null,
-            create = false,
+            create = true,
             error = null
         )
 
-        val dbFile = requireNotNull(docDir?.path) + WeatherDataBase.DB_NAME
+        val dbFile = requireNotNull(docDir?.path) + "/" + WeatherDataBase.DB_NAME
         return Room.databaseBuilder(
             dbFile
         )
