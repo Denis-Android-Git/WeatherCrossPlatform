@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
@@ -27,7 +26,6 @@ import org.example.weathercrossplatform.presentation.rain_map_screen.components.
 import org.example.weathercrossplatform.presentation.utils.noLiquidGlass
 
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RainMapScreen(
     state: RainMapState,
@@ -58,7 +56,6 @@ fun RainMapScreen(
             trackRange = 0f..23f
         )
 
-// передаём внешнее (анимированное) значение в состояние слайдера
         SideEffect {
             sliderState.value = animatedSliderValue
         }
@@ -83,28 +80,6 @@ fun RainMapScreen(
                 )
             }
         )
-
-//        Slider(
-//            value = animatedSliderValue,
-//            onValueChange = {
-//                onAction(RainMapAction.OnSliderChanged(it))
-//            },
-//            modifier = Modifier
-//                .align(Alignment.BottomCenter)
-//                .padding(bottom = 46.dp),
-//            valueRange = 0f..23f,
-//            colors = SliderDefaults.colors(
-//                activeTrackColor = Color.Black.copy(alpha = 0.5f),
-//                inactiveTrackColor = Color.Black.copy(alpha = 0.2f),
-//                disabledActiveTrackColor = Color.Black.copy(alpha = 0.5f),
-//                disabledInactiveTrackColor = Color.Black.copy(alpha = 0.2f)
-//            ),
-//            thumb = {
-//                WeatherSliderThumb(
-//                    value = state.sliderValue.toInt().toString()
-//                )
-//            }
-//        )
         Box(
             modifier = Modifier
                 .systemBarsPadding()
