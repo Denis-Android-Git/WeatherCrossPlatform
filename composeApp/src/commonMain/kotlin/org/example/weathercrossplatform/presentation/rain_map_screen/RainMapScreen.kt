@@ -14,7 +14,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,15 +53,24 @@ fun RainMapScreen(
             hour = state.hour
         )
 
-        Slider(
+        val sliderState = rememberSliderState(
             value = animatedSliderValue,
+            trackRange = 0f..23f
+        )
+
+// передаём внешнее (анимированное) значение в состояние слайдера
+        SideEffect {
+            sliderState.value = animatedSliderValue
+        }
+
+        Slider(
+            state = sliderState,
             onValueChange = {
                 onAction(RainMapAction.OnSliderChanged(it))
             },
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 46.dp),
-            valueRange = 0f..23f,
             colors = SliderDefaults.colors(
                 activeTrackColor = Color.Black.copy(alpha = 0.5f),
                 inactiveTrackColor = Color.Black.copy(alpha = 0.2f),
@@ -72,6 +83,28 @@ fun RainMapScreen(
                 )
             }
         )
+
+//        Slider(
+//            value = animatedSliderValue,
+//            onValueChange = {
+//                onAction(RainMapAction.OnSliderChanged(it))
+//            },
+//            modifier = Modifier
+//                .align(Alignment.BottomCenter)
+//                .padding(bottom = 46.dp),
+//            valueRange = 0f..23f,
+//            colors = SliderDefaults.colors(
+//                activeTrackColor = Color.Black.copy(alpha = 0.5f),
+//                inactiveTrackColor = Color.Black.copy(alpha = 0.2f),
+//                disabledActiveTrackColor = Color.Black.copy(alpha = 0.5f),
+//                disabledInactiveTrackColor = Color.Black.copy(alpha = 0.2f)
+//            ),
+//            thumb = {
+//                WeatherSliderThumb(
+//                    value = state.sliderValue.toInt().toString()
+//                )
+//            }
+//        )
         Box(
             modifier = Modifier
                 .systemBarsPadding()
